@@ -43,6 +43,9 @@ jobs:
       - name: Install Expressive components
         run: npx --yes @grenishrai/expressive add button card tabs navigation-bar sidebar
 
+      - name: Install icon library
+        run: npm install lucide-react --no-audit --no-fund
+
       - name: Resolve generated component dependencies
         run: npm install --no-audit --no-fund
 

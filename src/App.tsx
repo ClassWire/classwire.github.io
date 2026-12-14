@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AppWindow, BookOpen, CalendarDays, CheckCircle2, Download, Github, House, Mail, Moon, Sparkles, Sun } from "lucide-react";
 import { Button, ToggleButton } from "@/components/expressive/button";
 import {
   Card,
@@ -85,9 +86,12 @@ async function detectDevice(): Promise<DeviceInfo> {
     }
   }
 
+  // iPadOS can identify itself as macOS when "Request Desktop Website" is enabled.
+  // Safari still exposes multiple touch points, unlike a Mac.
+  const reportsMacPlatform = /mac/.test(platformHint) || /macintosh/.test(ua);
   const isIPad =
     /ipad/.test(ua) ||
-    (platformHint === "macintel" && navigator.maxTouchPoints > 1);
+    (reportsMacPlatform && navigator.maxTouchPoints > 1);
 
   if (isIPad || /iphone|ipod/.test(ua)) {
     return { platform: "ios", architecture: null, architectureLabel: null };
@@ -142,32 +146,32 @@ async function fetchReleaseInfo(): Promise<ReleaseInfo> {
 
 const features = [
   {
-    icon: "▤",
+    icon: BookOpen,
     title: "Courses & materials",
     description: "Keep course spaces, resources, and learning materials close at hand."
   },
   {
-    icon: "✓",
+    icon: CheckCircle2,
     title: "Assignments & grades",
     description: "Review assignment details, track due dates, and follow your grade progress."
   },
   {
-    icon: "▦",
+    icon: CalendarDays,
     title: "Calendar & upcoming",
     description: "See what is coming up across your courses and Schoology account."
   },
   {
-    icon: "✉",
+    icon: Mail,
     title: "Messages & updates",
     description: "Stay connected with conversations, notifications, and requests."
   },
   {
-    icon: "⌘",
+    icon: AppWindow,
     title: "Native-feeling apps",
     description: "Purpose-built experiences for Apple platforms and Windows."
   },
   {
-    icon: "✦",
+    icon: Sparkles,
     title: "ClassWire AI",
     description: "AI assistance designed to help make sense of your learning context."
   }
@@ -184,6 +188,7 @@ export default function App() {
   const [release, setRelease] = useState<ReleaseInfo | null>(null);
   const [releaseError, setReleaseError] = useState(false);
   const [dark, setDark] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
     let active = true;
@@ -196,6 +201,32 @@ export default function App() {
       if (result.platform === "windows") setWindowsArchitecture(result.architecture);
     });
     return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = ["home", "features", "download"];
+    const updateActiveSection = () => {
+      const marker = Math.min(window.innerHeight * 0.36, 280);
+      let current = "home";
+      for (const id of sectionIds) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= marker) current = id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) current = "download";
+      setActiveSection(current);
+    };
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1);
+      if (sectionIds.includes(hash)) setActiveSection(hash);
+      requestAnimationFrame(updateActiveSection);
+    };
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("hashchange", handleHashChange);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("hashchange", handleHashChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -237,9 +268,9 @@ export default function App() {
       keyboardShortcut="b"
       width="17rem"
       collapsedWidth="5rem"
-      className="min-h-screen overflow-x-hidden bg-background text-on-background"
+      className="min-h-svh overflow-x-hidden bg-background text-on-background"
     >
-      <Sidebar collapsible="icon" variant="standard" aria-label="ClassWire website">
+      <Sidebar collapsible="icon" variant="standard" aria-label="ClassWire website" className="!sticky !top-0 !h-svh self-start">
         <SidebarHeader className="px-4 py-5">
           <a href="#home" className="flex min-w-0 items-center gap-3 text-title-large font-bold tracking-tight text-on-surface no-underline">
             <span className="grid size-10 shrink-0 place-items-center rounded-shape-large bg-primary text-title-large font-extrabold text-on-primary">C</span>
@@ -250,20 +281,20 @@ export default function App() {
           <SidebarGroup label="Explore">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton href="#home" icon={<span aria-hidden="true">⌂</span>} active>Home</SidebarMenuButton>
+                <SidebarMenuButton href="#home" icon={<House aria-hidden="true" />} activeIcon={<House aria-hidden="true" fill="currentColor" />} active={activeSection === "home"} onClick={() => setActiveSection("home")}>Home</SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton href="#features" icon={<span aria-hidden="true">▤</span>}>Features</SidebarMenuButton>
+                <SidebarMenuButton href="#features" icon={<BookOpen aria-hidden="true" />} active={activeSection === "features"} onClick={() => setActiveSection("features")}>Features</SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton href="#download" icon={<span aria-hidden="true">↓</span>}>Download</SidebarMenuButton>
+                <SidebarMenuButton href="#download" icon={<Download aria-hidden="true" />} active={activeSection === "download"} onClick={() => setActiveSection("download")}>Download</SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
           <SidebarGroup label="Community">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton href="https://github.com/ClassWire" icon={<span aria-hidden="true">↗</span>}>GitHub</SidebarMenuButton>
+                <SidebarMenuButton href="https://github.com/ClassWire" icon={<Github aria-hidden="true" />}>GitHub</SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
@@ -281,13 +312,13 @@ export default function App() {
               <span className="text-title-medium font-semibold text-on-surface md:hidden">ClassWire</span>
             </div>
             <Button variant="standard" size="icon-sm" onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
-              <span aria-hidden="true">{dark ? "☀" : "☾"}</span>
+              {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
             </Button>
           </div>
         </header>
 
-        <main id="home" className="mx-auto w-full max-w-7xl px-4 pb-28 sm:px-7 sm:pb-20 lg:px-10">
-        <section className="relative isolate mt-5 overflow-hidden rounded-shape-extra-large bg-primary-container text-on-primary-container sm:mt-8 lg:grid lg:min-h-[34rem] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <main className="mx-auto w-full max-w-7xl px-4 pb-28 sm:px-7 sm:pb-20 lg:px-10">
+        <section id="home" className="relative isolate mt-5 scroll-mt-24 overflow-hidden rounded-shape-extra-large bg-primary-container text-on-primary-container sm:mt-8 lg:grid lg:min-h-[34rem] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div className="pointer-events-none absolute -right-28 -top-36 -z-10 size-[28rem] rounded-full bg-secondary-container/70 blur-3xl" />
           <div className="px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
             <div className="mb-5 inline-flex items-center gap-2 rounded-pill bg-surface/75 px-4 py-2 text-label-medium text-on-surface">
@@ -304,7 +335,7 @@ export default function App() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button size="sm" render={<a href="#download" />} nativeButton={false}>
-                Find your download <span aria-hidden="true">↓</span>
+                Find your download <Download aria-hidden="true" size={18} />
               </Button>
               <Button variant="outlined" size="sm" render={<a href="#features" />} nativeButton={false}>
                 Explore features
@@ -338,15 +369,15 @@ export default function App() {
                 </div>
                 <div className="mt-5 space-y-4">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-shape-medium bg-tertiary-container text-title-medium text-on-tertiary-container">✓</span>
+                    <span className="grid size-10 shrink-0 place-items-center rounded-shape-medium bg-tertiary-container text-on-tertiary-container"><CheckCircle2 aria-hidden="true" /></span>
                     <div className="min-w-0"><p className="text-label-large font-semibold">History reflection</p><p className="text-body-small text-on-surface-variant">World History · Completed</p></div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-shape-medium bg-secondary-container text-title-medium text-on-secondary-container">↗</span>
+                    <span className="grid size-10 shrink-0 place-items-center rounded-shape-medium bg-secondary-container text-on-secondary-container"><BookOpen aria-hidden="true" /></span>
                     <div className="min-w-0"><p className="text-label-large font-semibold">Algebra practice</p><p className="text-body-small text-on-surface-variant">Mathematics · Due tomorrow</p></div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-shape-medium bg-primary-container text-title-medium text-on-primary-container">▦</span>
+                    <span className="grid size-10 shrink-0 place-items-center rounded-shape-medium bg-primary-container text-on-primary-container"><CalendarDays aria-hidden="true" /></span>
                     <div className="min-w-0"><p className="text-label-large font-semibold">Biology lab</p><p className="text-body-small text-on-surface-variant">Science · 2:30 PM</p></div>
                   </div>
                 </div>
@@ -367,7 +398,7 @@ export default function App() {
           <div className="mt-9 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {features.map((feature) => (
               <Card key={feature.title} variant="outlined" shape="large" className="h-full min-h-44">
-                <CardHeader leading={<span className="grid size-11 place-items-center rounded-shape-medium bg-secondary-container text-title-large text-on-secondary-container">{feature.icon}</span>}>
+                <CardHeader leading={<span className="grid size-11 place-items-center rounded-shape-medium bg-secondary-container text-on-secondary-container"><feature.icon aria-hidden="true" size={22} /></span>}>
                   <CardTitle>{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -415,7 +446,7 @@ export default function App() {
                       </p>
                     </div>
                     <Button size="sm" render={<a href={TESTFLIGHT_URL} />} nativeButton={false}>
-                      Join TestFlight <span aria-hidden="true">↗</span>
+                      Join TestFlight <Download aria-hidden="true" size={18} />
                     </Button>
                   </div>
                 </TabsPanel>
@@ -430,7 +461,7 @@ export default function App() {
                       </p>
                     </div>
                     <Button size="sm" render={<a href={release?.mac ?? MAC_RELEASES} />} nativeButton={false}>
-                      Download for Mac <span aria-hidden="true">↗</span>
+                      Download for Mac <Download aria-hidden="true" size={18} />
                     </Button>
                   </div>
                 </TabsPanel>
@@ -474,7 +505,7 @@ export default function App() {
                           render={<a href={release?.windows[windowsArchitecture] ?? WINDOWS_RELEASES} />}
                           nativeButton={false}
                         >
-                          Download Windows {windowsArchitecture.toUpperCase()} <span aria-hidden="true">↗</span>
+                          Download Windows {windowsArchitecture.toUpperCase()} <Download aria-hidden="true" size={18} />
                         </Button>
                         <span className="text-body-small text-on-surface-variant">
                           {windowsArchitecture === "arm64" ? "For ARM-based Windows PCs" : "For Intel and AMD 64-bit PCs"}
@@ -498,7 +529,7 @@ export default function App() {
                       ? "Release details are temporarily unavailable. The links above will open the release pages."
                       : "Checking the latest release assets…"}
                 </span>
-                <a className="font-medium text-primary underline underline-offset-4" href="https://github.com/ClassWire">Explore ClassWire on GitHub ↗</a>
+                <a className="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4" href="https://github.com/ClassWire">Explore ClassWire on GitHub <Github aria-hidden="true" size={16} /></a>
               </div>
             </CardContent>
           </Card>
@@ -512,10 +543,10 @@ export default function App() {
         aria-label="Website navigation"
         className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto w-fit max-w-[calc(100%-1.5rem)] md:hidden"
       >
-        <NavigationBarItem render={<a href="#home" />} icon={<span>⌂</span>} label="Home" active />
-        <NavigationBarItem render={<a href="#features" />} icon={<span>▤</span>} label="Features" />
-        <NavigationBarItem render={<a href="#download" />} icon={<span>↓</span>} label="Download" />
-        <NavigationBarItem render={<a href="https://github.com/ClassWire" />} icon={<span>↗</span>} label="GitHub" />
+        <NavigationBarItem render={<a href="#home" onClick={() => setActiveSection("home")} />} icon={<House aria-hidden="true" />} activeIcon={<House aria-hidden="true" fill="currentColor" />} label="Home" active={activeSection === "home"} />
+        <NavigationBarItem render={<a href="#features" onClick={() => setActiveSection("features")} />} icon={<BookOpen aria-hidden="true" />} label="Features" active={activeSection === "features"} />
+        <NavigationBarItem render={<a href="#download" onClick={() => setActiveSection("download")} />} icon={<Download aria-hidden="true" />} label="Download" active={activeSection === "download"} />
+        <NavigationBarItem render={<a href="https://github.com/ClassWire" />} icon={<Github aria-hidden="true" />} label="GitHub" />
       </NavigationBar>
 
         <footer className="border-t border-outline-variant">
