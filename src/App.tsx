@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import appIcon from "../app-icon.png";
 import { AppWindow, BookOpen, CalendarDays, CheckCircle2, Download, Github, House, Mail, Moon, Sparkles, Sun } from "lucide-react";
 import { Button, ToggleButton } from "@/components/expressive/button";
 import {
@@ -191,6 +192,75 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
+    const title = "ClassWire — Schoology companion for iPhone, iPad, Mac & Windows";
+    const description =
+      "ClassWire is an independent Schoology companion for iPhone, iPad, Mac, and Windows. Access courses, learning materials, assignments, grades, calendars, messages, and AI-powered learning assistance in apps designed for your devices.";
+    document.title = title;
+
+    const setMeta = (key: string, value: string, attribute: "name" | "property" = "name") => {
+      let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(attribute, key);
+        document.head.appendChild(element);
+      }
+      element.content = value;
+    };
+
+    setMeta("description", description);
+    setMeta("robots", "index, follow, max-image-preview:large");
+    setMeta("googlebot", "index, follow, max-image-preview:large");
+    setMeta("og:type", "website", "property");
+    setMeta("og:site_name", "ClassWire", "property");
+    setMeta("og:title", title, "property");
+    setMeta("og:description", description, "property");
+    setMeta("og:url", "https://classwire.github.io/", "property");
+    setMeta("og:image", "https://classwire.github.io/app-icon.png", "property");
+    setMeta("twitter:card", "summary", "name");
+    setMeta("twitter:title", title);
+    setMeta("twitter:description", description);
+    setMeta("twitter:image", "https://classwire.github.io/app-icon.png");
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = "https://classwire.github.io/";
+
+    for (const rel of ["icon", "apple-touch-icon"]) {
+      let icon = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+      if (!icon) {
+        icon = document.createElement("link");
+        icon.rel = rel;
+        document.head.appendChild(icon);
+      }
+      icon.href = appIcon;
+    }
+
+    const structuredData = {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "ClassWire",
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "iOS, iPadOS, macOS, Windows",
+      url: "https://classwire.github.io/",
+      image: "https://classwire.github.io/app-icon.png",
+      description,
+      softwareHelp: "https://github.com/ClassWire"
+    };
+    let jsonLd = document.getElementById("classwire-structured-data");
+    if (!jsonLd) {
+      jsonLd = document.createElement("script");
+      jsonLd.id = "classwire-structured-data";
+      jsonLd.setAttribute("type", "application/ld+json");
+      document.head.appendChild(jsonLd);
+    }
+    jsonLd.textContent = JSON.stringify(structuredData);
+  }, []);
+
+  useEffect(() => {
     let active = true;
     void detectDevice().then((result) => {
       if (!active) return;
@@ -273,7 +343,7 @@ export default function App() {
       <Sidebar collapsible="icon" variant="standard" aria-label="ClassWire website" className="!sticky !top-0 !h-svh self-start">
         <SidebarHeader className="px-4 py-5">
           <a href="#home" className="flex min-w-0 items-center gap-3 text-title-large font-bold tracking-tight text-on-surface no-underline">
-            <span className="grid size-10 shrink-0 place-items-center rounded-shape-large bg-primary text-title-large font-extrabold text-on-primary">C</span>
+            <img src={appIcon} alt="" className="size-10 shrink-0 rounded-shape-large object-cover" />
             <span className="truncate group-data-[collapsible=icon]/sidebar:hidden">ClassWire</span>
           </a>
         </SidebarHeader>
