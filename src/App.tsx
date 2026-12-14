@@ -9,6 +9,19 @@ import {
 } from "@/components/expressive/card";
 import { Tab, Tabs, TabsList, TabsPanel } from "@/components/expressive/tabs";
 import { NavigationBar, NavigationBarItem } from "@/components/expressive/navigation-bar";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger
+} from "@/components/expressive/sidebar";
 
 type Platform = "ios" | "mac" | "windows";
 type DetectedPlatform = Platform | "unsupported" | "detecting";
@@ -218,25 +231,62 @@ export default function App() {
     device.platform === "unsupported" ? "Unsupported device" : "Detecting device";
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background text-on-background">
-      <header className="sticky top-0 z-20 border-b border-outline-variant/60 bg-background/90 backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-7 lg:px-10">
-          <a href="#" className="flex min-w-0 items-center gap-3 text-title-large font-bold tracking-tight text-on-surface no-underline">
+    <SidebarProvider
+      defaultOpen
+      storageKey="classwire:website-sidebar"
+      keyboardShortcut="b"
+      width="17rem"
+      collapsedWidth="5rem"
+      className="min-h-screen overflow-x-hidden bg-background text-on-background"
+    >
+      <Sidebar collapsible="icon" variant="standard" aria-label="ClassWire website">
+        <SidebarHeader className="px-4 py-5">
+          <a href="#home" className="flex min-w-0 items-center gap-3 text-title-large font-bold tracking-tight text-on-surface no-underline">
             <span className="grid size-10 shrink-0 place-items-center rounded-shape-large bg-primary text-title-large font-extrabold text-on-primary">C</span>
-            <span>ClassWire</span>
+            <span className="truncate group-data-[collapsible=icon]/sidebar:hidden">ClassWire</span>
           </a>
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
-            <a href="#features" className="text-label-large text-on-surface-variant no-underline transition-colors hover:text-on-surface">Features</a>
-            <a href="#download" className="text-label-large text-on-surface-variant no-underline transition-colors hover:text-on-surface">Download</a>
-            <a href="https://github.com/ClassWire" className="text-label-large text-on-surface-variant no-underline transition-colors hover:text-on-surface">GitHub</a>
-          </nav>
-          <Button variant="standard" size="icon-sm" onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
-            <span aria-hidden="true">{dark ? "☀" : "☾"}</span>
-          </Button>
-        </div>
-      </header>
+        </SidebarHeader>
+        <SidebarContent aria-label="Website navigation">
+          <SidebarGroup label="Explore">
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#home" icon={<span aria-hidden="true">⌂</span>} active>Home</SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#features" icon={<span aria-hidden="true">▤</span>}>Features</SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#download" icon={<span aria-hidden="true">↓</span>}>Download</SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+          <SidebarGroup label="Community">
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton href="https://github.com/ClassWire" icon={<span aria-hidden="true">↗</span>}>GitHub</SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarFooter>
+          <p className="px-2 text-label-small text-on-surface-variant group-data-[collapsible=icon]/sidebar:hidden">An independent Schoology companion</p>
+        </SidebarFooter>
+      </Sidebar>
 
-      <main id="home" className="mx-auto w-full max-w-7xl px-4 pb-28 sm:px-7 sm:pb-20 lg:px-10">
+      <SidebarInset className="min-h-screen min-w-0 bg-background">
+        <header className="sticky top-0 z-20 border-b border-outline-variant/60 bg-background/90 backdrop-blur-xl">
+          <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-7 lg:px-10">
+            <div className="flex min-w-0 items-center gap-3">
+              <SidebarTrigger aria-label="Toggle navigation sidebar" />
+              <span className="text-title-medium font-semibold text-on-surface md:hidden">ClassWire</span>
+            </div>
+            <Button variant="standard" size="icon-sm" onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
+              <span aria-hidden="true">{dark ? "☀" : "☾"}</span>
+            </Button>
+          </div>
+        </header>
+
+        <main id="home" className="mx-auto w-full max-w-7xl px-4 pb-28 sm:px-7 sm:pb-20 lg:px-10">
         <section className="relative isolate mt-5 overflow-hidden rounded-shape-extra-large bg-primary-container text-on-primary-container sm:mt-8 lg:grid lg:min-h-[34rem] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div className="pointer-events-none absolute -right-28 -top-36 -z-10 size-[28rem] rounded-full bg-secondary-container/70 blur-3xl" />
           <div className="px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
@@ -468,12 +518,13 @@ export default function App() {
         <NavigationBarItem render={<a href="https://github.com/ClassWire" />} icon={<span>↗</span>} label="GitHub" />
       </NavigationBar>
 
-      <footer className="border-t border-outline-variant">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-7 text-body-small text-on-surface-variant sm:flex-row sm:items-center sm:justify-between sm:px-7 lg:px-10">
-          <span>© {new Date().getFullYear()} ClassWire. An independent Schoology companion.</span>
-          <a className="text-on-surface-variant no-underline hover:text-on-surface" href="https://github.com/ClassWire">ClassWire on GitHub ↗</a>
-        </div>
-      </footer>
-    </div>
+        <footer className="border-t border-outline-variant">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-7 text-body-small text-on-surface-variant sm:flex-row sm:items-center sm:justify-between sm:px-7 lg:px-10">
+            <span>© {new Date().getFullYear()} ClassWire. An independent Schoology companion.</span>
+            <a className="text-on-surface-variant no-underline hover:text-on-surface" href="https://github.com/ClassWire">ClassWire on GitHub ↗</a>
+          </div>
+        </footer>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }
