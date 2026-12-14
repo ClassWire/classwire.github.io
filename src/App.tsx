@@ -8,6 +8,7 @@ import {
   CardTitle
 } from "@/components/expressive/card";
 import { Tab, Tabs, TabsList, TabsPanel } from "@/components/expressive/tabs";
+import { NavigationBar, NavigationBarItem } from "@/components/expressive/navigation-bar";
 
 type Platform = "ios" | "mac" | "windows";
 type DetectedPlatform = Platform | "unsupported" | "detecting";
@@ -229,13 +230,13 @@ export default function App() {
             <a href="#download" className="text-label-large text-on-surface-variant no-underline transition-colors hover:text-on-surface">Download</a>
             <a href="https://github.com/ClassWire" className="text-label-large text-on-surface-variant no-underline transition-colors hover:text-on-surface">GitHub</a>
           </nav>
-          <Button variant="tonal" size="sm" onClick={toggleTheme} aria-label="Toggle color theme">
-            {dark ? "☾ Dark" : "☼ Light"}
+          <Button variant="standard" size="icon-sm" onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
+            <span aria-hidden="true">{dark ? "☀" : "☾"}</span>
           </Button>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-7 sm:pb-20 lg:px-10">
+      <main id="home" className="mx-auto w-full max-w-7xl px-4 pb-28 sm:px-7 sm:pb-20 lg:px-10">
         <section className="relative isolate mt-5 overflow-hidden rounded-shape-extra-large bg-primary-container text-on-primary-container sm:mt-8 lg:grid lg:min-h-[34rem] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div className="pointer-events-none absolute -right-28 -top-36 -z-10 size-[28rem] rounded-full bg-secondary-container/70 blur-3xl" />
           <div className="px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
@@ -252,10 +253,10 @@ export default function App() {
               assignments, grades, calendar, and conversations into apps designed for your devices.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" render={<a href="#download" />} nativeButton={false}>
+              <Button size="sm" render={<a href="#download" />} nativeButton={false}>
                 Find your download <span aria-hidden="true">↓</span>
               </Button>
-              <Button variant="outlined" size="lg" render={<a href="#features" />} nativeButton={false}>
+              <Button variant="outlined" size="sm" render={<a href="#features" />} nativeButton={false}>
                 Explore features
               </Button>
             </div>
@@ -363,7 +364,7 @@ export default function App() {
                         Join the beta through Apple TestFlight. The same beta is available on compatible iPhone and iPad devices.
                       </p>
                     </div>
-                    <Button size="lg" render={<a href={TESTFLIGHT_URL} />} nativeButton={false}>
+                    <Button size="sm" render={<a href={TESTFLIGHT_URL} />} nativeButton={false}>
                       Join TestFlight <span aria-hidden="true">↗</span>
                     </Button>
                   </div>
@@ -378,7 +379,7 @@ export default function App() {
                         {device.platform === "mac" && device.architectureLabel ? ` Your browser reports ${device.architectureLabel}.` : ""}
                       </p>
                     </div>
-                    <Button size="lg" render={<a href={release?.mac ?? MAC_RELEASES} />} nativeButton={false}>
+                    <Button size="sm" render={<a href={release?.mac ?? MAC_RELEASES} />} nativeButton={false}>
                       Download for Mac <span aria-hidden="true">↗</span>
                     </Button>
                   </div>
@@ -394,7 +395,7 @@ export default function App() {
                     </div>
                     <div className="mt-5 flex flex-wrap items-center gap-2">
                       <ToggleButton
-                        size="lg"
+                        size="sm"
                         variant="tonal"
                         pressed={windowsArchitecture === "arm64"}
                         onPressedChange={(pressed) => pressed && setWindowsArchitecture("arm64")}
@@ -402,7 +403,7 @@ export default function App() {
                         ARM64
                       </ToggleButton>
                       <ToggleButton
-                        size="lg"
+                        size="sm"
                         variant="tonal"
                         pressed={windowsArchitecture === "x64"}
                         onPressedChange={(pressed) => pressed && setWindowsArchitecture("x64")}
@@ -419,7 +420,7 @@ export default function App() {
                     ) : (
                       <div className="mt-4 flex flex-wrap items-center gap-3">
                         <Button
-                          size="lg"
+                          size="sm"
                           render={<a href={release?.windows[windowsArchitecture] ?? WINDOWS_RELEASES} />}
                           nativeButton={false}
                         >
@@ -453,6 +454,19 @@ export default function App() {
           </Card>
         </section>
       </main>
+
+      <NavigationBar
+        variant="floating"
+        layout="horizontal"
+        labels="selected"
+        aria-label="Website navigation"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto w-fit max-w-[calc(100%-1.5rem)] md:hidden"
+      >
+        <NavigationBarItem render={<a href="#home" />} icon={<span>⌂</span>} label="Home" active />
+        <NavigationBarItem render={<a href="#features" />} icon={<span>▤</span>} label="Features" />
+        <NavigationBarItem render={<a href="#download" />} icon={<span>↓</span>} label="Download" />
+        <NavigationBarItem render={<a href="https://github.com/ClassWire" />} icon={<span>↗</span>} label="GitHub" />
+      </NavigationBar>
 
       <footer className="border-t border-outline-variant">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-7 text-body-small text-on-surface-variant sm:flex-row sm:items-center sm:justify-between sm:px-7 lg:px-10">
