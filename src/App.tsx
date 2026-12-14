@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import appIcon from "../app-icon.png";
-import { AppWindow, BookOpen, CalendarDays, CheckCircle2, Download, Github, House, Mail, Moon, Sparkles, Sun } from "lucide-react";
+
+function GithubMark({ size = 18 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+    </svg>
+  );
+}
+import { AppWindow, BookOpen, CalendarDays, CheckCircle2, Download, House, Mail, Moon, Sparkles, Sun } from "lucide-react";
 import { Button, ToggleButton } from "@/components/expressive/button";
 import {
   Card,
@@ -364,7 +372,7 @@ export default function App() {
           <SidebarGroup label="Community">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton href="https://github.com/ClassWire" icon={<Github aria-hidden="true" />}>GitHub</SidebarMenuButton>
+                <SidebarMenuButton href="https://github.com/ClassWire" icon={<GithubMark />}>GitHub</SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
@@ -599,7 +607,7 @@ export default function App() {
                       ? "Release details are temporarily unavailable. The links above will open the release pages."
                       : "Checking the latest release assets…"}
                 </span>
-                <a className="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4" href="https://github.com/ClassWire">Explore ClassWire on GitHub <Github aria-hidden="true" size={16} /></a>
+                <a className="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4" href="https://github.com/ClassWire">Explore ClassWire on GitHub <GithubMark size={16} /></a>
               </div>
             </CardContent>
           </Card>
@@ -616,7 +624,7 @@ export default function App() {
         <NavigationBarItem render={<a href="#home" onClick={() => setActiveSection("home")} />} icon={<House aria-hidden="true" />} activeIcon={<House aria-hidden="true" fill="currentColor" />} label="Home" active={activeSection === "home"} />
         <NavigationBarItem render={<a href="#features" onClick={() => setActiveSection("features")} />} icon={<BookOpen aria-hidden="true" />} label="Features" active={activeSection === "features"} />
         <NavigationBarItem render={<a href="#download" onClick={() => setActiveSection("download")} />} icon={<Download aria-hidden="true" />} label="Download" active={activeSection === "download"} />
-        <NavigationBarItem render={<a href="https://github.com/ClassWire" />} icon={<Github aria-hidden="true" />} label="GitHub" />
+        <NavigationBarItem render={<a href="https://github.com/ClassWire" />} icon={<GithubMark />} label="GitHub" />
       </NavigationBar>
 
         <footer className="border-t border-outline-variant">
