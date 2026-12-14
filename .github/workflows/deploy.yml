@@ -41,7 +41,7 @@ jobs:
           --css src/index.css
 
       - name: Install Expressive components
-        run: npx --yes @grenishrai/expressive add button card
+        run: npx --yes @grenishrai/expressive add button card tabs
 
       - name: Resolve generated component dependencies
         run: npm install --no-audit --no-fund
