@@ -405,8 +405,8 @@ export default function App() {
 
         <main ref={mainScrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain scroll-smooth motion-reduce:scroll-auto">
         <div className="mx-auto w-full max-w-7xl px-4 pb-28 sm:px-7 sm:pb-20 lg:px-10">
-        <section id="home" className="relative isolate mt-5 scroll-mt-24 overflow-hidden rounded-shape-extra-large bg-primary-container text-on-primary-container sm:mt-8 lg:grid lg:min-h-[34rem] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div className="pointer-events-none absolute -right-28 -top-36 -z-10 size-[28rem] rounded-full bg-secondary-container/70 blur-3xl" />
+        <section id="home" className="relative isolate mt-5 scroll-mt-24 overflow-hidden rounded-shape-extra-large bg-primary-container text-on-primary-container dark:bg-surface-container dark:text-on-surface sm:mt-8 lg:grid lg:min-h-[34rem] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="pointer-events-none absolute -right-28 -top-36 -z-10 size-[28rem] rounded-full bg-secondary-container/70 blur-3xl dark:bg-surface-container-high/70" />
           <div className="px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
             <div className="mb-5 inline-flex items-center gap-2 rounded-pill bg-surface-container-high px-4 py-2 text-label-medium text-on-surface">
               <span className="size-2 rounded-full bg-tertiary" />
@@ -414,9 +414,9 @@ export default function App() {
             </div>
             <h1 className="max-w-3xl text-display-small font-bold leading-[1.02] tracking-tight sm:text-display-large">
               Schoology,
-              <span className="block text-on-primary-container">made yours.</span>
+              <span className="block text-on-primary-container dark:text-on-surface">made yours.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-body-large text-on-primary-container">
+            <p className="mt-6 max-w-xl text-body-large text-on-primary-container dark:text-on-surface-variant">
               A more natural way to stay on top of school. ClassWire brings your courses,
               assignments, grades, calendar, and conversations into apps designed for your devices.
             </p>
@@ -428,7 +428,7 @@ export default function App() {
                 Explore features
               </Button>
             </div>
-            <p className="mt-4 text-label-small text-on-primary-container">
+            <p className="mt-4 text-label-small text-on-primary-container dark:text-on-surface-variant">
               iPhone · iPad · Mac · Windows
             </p>
           </div>

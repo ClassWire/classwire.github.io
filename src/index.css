@@ -1,1 +1,4 @@
 @import "tailwindcss";
+
+/* Use the persisted .dark class for explicit dark: overrides. */
+@custom-variant dark (&:where(.dark, .dark *));
