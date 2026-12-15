@@ -353,9 +353,10 @@ export default function App() {
       storageKey="classwire:website-sidebar"
       keyboardShortcut="b"
       width="17rem"
+      collapsedWidth="5rem"
       className="h-svh min-h-0 overflow-hidden bg-background text-on-background"
     >
-      <Sidebar collapsible="offcanvas" variant="inset" aria-label="ClassWire website" className="!sticky !top-0 !h-svh self-start">
+      <Sidebar collapsible="icon" variant="inset" aria-label="ClassWire website" className="!sticky !top-0 !h-svh self-start [@media(orientation:portrait)]:hidden">
         <SidebarHeader className="px-4 py-5">
           <a href="#home" className="flex min-w-0 items-center gap-3 text-title-large font-bold tracking-tight text-on-surface no-underline">
             <img src={appIcon} alt="" className="size-10 shrink-0 rounded-shape-large object-cover" />
@@ -393,7 +394,7 @@ export default function App() {
         <header className="relative z-20 shrink-0 border-b border-outline-variant/60 bg-background/90 backdrop-blur-xl">
           <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-7 lg:px-10">
             <div className="flex min-w-0 items-center gap-3">
-              <SidebarTrigger aria-label="Toggle navigation sidebar" />
+              <SidebarTrigger className="[@media(orientation:portrait)]:hidden" aria-label="Toggle navigation sidebar" />
               <span className="text-title-medium font-semibold text-on-surface md:hidden">ClassWire</span>
             </div>
             <Button variant="standard" size="icon-sm" onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
@@ -627,7 +628,7 @@ export default function App() {
         layout="horizontal"
         labels="selected"
         aria-label="Website navigation"
-        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto w-fit max-w-[calc(100%-1.5rem)] md:hidden"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto hidden w-fit max-w-[calc(100%-1.5rem)] [@media(orientation:portrait)]:flex"
       >
         <NavigationBarItem render={<a href="#home" onClick={() => setActiveSection("home")} />} icon={<House aria-hidden="true" />} activeIcon={<House aria-hidden="true" fill="currentColor" />} label="Home" active={activeSection === "home"} />
         <NavigationBarItem render={<a href="#features" onClick={() => setActiveSection("features")} />} icon={<BookOpen aria-hidden="true" />} label="Features" active={activeSection === "features"} />
