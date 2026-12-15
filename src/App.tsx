@@ -390,12 +390,12 @@ export default function App() {
         </SidebarFooter>
       </Sidebar>
 
-      <SidebarInset className="flex h-svh min-h-0 min-w-0 flex-col overflow-hidden bg-background">
+      <SidebarInset className="flex h-svh min-h-0 min-w-0 flex-col overflow-hidden bg-background md:h-[calc(100svh-1rem)]">
         <header className="relative z-20 shrink-0 border-b border-outline-variant/60 bg-background/90 backdrop-blur-xl">
           <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-7 lg:px-10">
             <div className="flex min-w-0 items-center gap-3">
               <SidebarTrigger className="[@media(orientation:portrait)]:hidden" aria-label="Toggle navigation sidebar" />
-              <span className="text-title-medium font-semibold text-on-surface md:hidden">ClassWire</span>
+              <span className="flex min-w-0 items-center gap-2 text-title-medium font-semibold text-on-surface md:hidden"><img src={appIcon} alt="" aria-hidden="true" className="size-8 shrink-0 rounded-shape-medium object-cover" />ClassWire</span>
             </div>
             <Button variant="standard" size="icon-sm" onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
               {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
