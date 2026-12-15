@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import appIcon from "../app-icon.png";
 
 function GithubMark({ size = 18 }: { size?: number }) {
@@ -198,6 +198,7 @@ export default function App() {
   const [releaseError, setReleaseError] = useState(false);
   const [dark, setDark] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const mainScrollRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const title = "ClassWire — Schoology companion for iPhone, iPad, Mac & Windows";
@@ -282,15 +283,21 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const scrollContainer = mainScrollRef.current;
+    if (!scrollContainer) return;
+
     const sectionIds = ["home", "features", "download"];
     const updateActiveSection = () => {
-      const marker = Math.min(window.innerHeight * 0.36, 280);
+      const bounds = scrollContainer.getBoundingClientRect();
+      const marker = bounds.top + Math.min(scrollContainer.clientHeight * 0.36, 280);
       let current = "home";
       for (const id of sectionIds) {
         const section = document.getElementById(id);
         if (section && section.getBoundingClientRect().top <= marker) current = id;
       }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) current = "download";
+      if (scrollContainer.scrollTop + scrollContainer.clientHeight >= scrollContainer.scrollHeight - 8) {
+        current = "download";
+      }
       setActiveSection(current);
     };
     const handleHashChange = () => {
@@ -298,11 +305,12 @@ export default function App() {
       if (sectionIds.includes(hash)) setActiveSection(hash);
       requestAnimationFrame(updateActiveSection);
     };
+
     updateActiveSection();
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    scrollContainer.addEventListener("scroll", updateActiveSection, { passive: true });
     window.addEventListener("hashchange", handleHashChange);
     return () => {
-      window.removeEventListener("scroll", updateActiveSection);
+      scrollContainer.removeEventListener("scroll", updateActiveSection);
       window.removeEventListener("hashchange", handleHashChange);
     };
   }, []);
@@ -346,7 +354,7 @@ export default function App() {
       keyboardShortcut="b"
       width="17rem"
       collapsedWidth="5rem"
-      className="min-h-svh overflow-x-hidden bg-background text-on-background"
+      className="h-svh min-h-0 overflow-hidden bg-background text-on-background"
     >
       <Sidebar collapsible="icon" variant="standard" aria-label="ClassWire website" className="!sticky !top-0 !h-svh self-start">
         <SidebarHeader className="px-4 py-5">
@@ -382,8 +390,8 @@ export default function App() {
         </SidebarFooter>
       </Sidebar>
 
-      <SidebarInset className="min-h-screen min-w-0 bg-background">
-        <header className="sticky top-0 z-20 border-b border-outline-variant/60 bg-background/90 backdrop-blur-xl">
+      <SidebarInset className="flex h-svh min-h-0 min-w-0 flex-col overflow-hidden bg-background">
+        <header className="relative z-20 shrink-0 border-b border-outline-variant/60 bg-background/90 backdrop-blur-xl">
           <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-7 lg:px-10">
             <div className="flex min-w-0 items-center gap-3">
               <SidebarTrigger aria-label="Toggle navigation sidebar" />
@@ -395,7 +403,8 @@ export default function App() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl px-4 pb-28 sm:px-7 sm:pb-20 lg:px-10">
+        <main ref={mainScrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain scroll-smooth motion-reduce:scroll-auto">
+        <div className="mx-auto w-full max-w-7xl px-4 pb-28 sm:px-7 sm:pb-20 lg:px-10">
         <section id="home" className="relative isolate mt-5 scroll-mt-24 overflow-hidden rounded-shape-extra-large bg-primary-container text-on-primary-container sm:mt-8 lg:grid lg:min-h-[34rem] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div className="pointer-events-none absolute -right-28 -top-36 -z-10 size-[28rem] rounded-full bg-secondary-container/70 blur-3xl" />
           <div className="px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
@@ -612,7 +621,7 @@ export default function App() {
             </CardContent>
           </Card>
         </section>
-      </main>
+        </div>
 
       <NavigationBar
         variant="floating"
@@ -633,6 +642,7 @@ export default function App() {
             <a className="text-on-surface-variant no-underline hover:text-on-surface" href="https://github.com/ClassWire">ClassWire on GitHub ↗</a>
           </div>
         </footer>
+      </main>
       </SidebarInset>
     </SidebarProvider>
   );
