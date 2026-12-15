@@ -356,7 +356,7 @@ export default function App() {
       collapsedWidth="5rem"
       className="h-svh min-h-0 overflow-hidden bg-background text-on-background"
     >
-      <Sidebar collapsible="icon" variant="standard" aria-label="ClassWire website" className="!sticky !top-0 !h-svh self-start">
+      <Sidebar collapsible="icon" variant="inset" aria-label="ClassWire website" className="!sticky !top-0 !h-svh self-start">
         <SidebarHeader className="px-4 py-5">
           <a href="#home" className="flex min-w-0 items-center gap-3 text-title-large font-bold tracking-tight text-on-surface no-underline">
             <img src={appIcon} alt="" className="size-10 shrink-0 rounded-shape-large object-cover" />
@@ -408,15 +408,15 @@ export default function App() {
         <section id="home" className="relative isolate mt-5 scroll-mt-24 overflow-hidden rounded-shape-extra-large bg-primary-container text-on-primary-container sm:mt-8 lg:grid lg:min-h-[34rem] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div className="pointer-events-none absolute -right-28 -top-36 -z-10 size-[28rem] rounded-full bg-secondary-container/70 blur-3xl" />
           <div className="px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-pill bg-surface/75 px-4 py-2 text-label-medium text-on-surface">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-pill bg-surface-container-high px-4 py-2 text-label-medium text-on-surface">
               <span className="size-2 rounded-full bg-tertiary" />
               Your Schoology companion
             </div>
             <h1 className="max-w-3xl text-display-small font-bold leading-[1.02] tracking-tight sm:text-display-large">
               Schoology,
-              <span className="block text-primary">made yours.</span>
+              <span className="block text-on-primary-container">made yours.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-body-large text-on-surface-variant">
+            <p className="mt-6 max-w-xl text-body-large text-on-primary-container">
               A more natural way to stay on top of school. ClassWire brings your courses,
               assignments, grades, calendar, and conversations into apps designed for your devices.
             </p>
@@ -428,13 +428,13 @@ export default function App() {
                 Explore features
               </Button>
             </div>
-            <p className="mt-4 text-label-small text-on-surface-variant">
+            <p className="mt-4 text-label-small text-on-primary-container">
               iPhone · iPad · Mac · Windows
             </p>
           </div>
 
           <div className="flex items-center justify-center px-5 pb-9 sm:px-10 lg:px-5 lg:py-12">
-            <Card variant="elevated" shape="extra-large" className="w-full max-w-md bg-surface text-on-surface shadow-elevation-3">
+            <Card variant="elevated" shape="extra-large" className="w-full max-w-md border border-outline-variant/60 bg-surface-container-low text-on-surface shadow-elevation-3">
               <CardHeader className="flex-row items-center justify-between">
                 <div>
                   <p className="text-label-medium text-on-surface-variant">YOUR SCHOOL DAY</p>
@@ -445,7 +445,7 @@ export default function App() {
               <CardContent>
                 <p className="text-headline-medium font-bold">Good morning <span aria-hidden="true">👋</span></p>
                 <p className="mt-1 text-body-small text-on-surface-variant">Here is what is happening today.</p>
-                <div className="mt-5 rounded-shape-large bg-surface-container-high p-4">
+                <div className="mt-5 rounded-shape-large border border-outline-variant/50 bg-surface-container p-4">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-label-large font-semibold">Overall progress</span>
                     <span className="text-headline-medium font-bold text-primary">A−</span>
