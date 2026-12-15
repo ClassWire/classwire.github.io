@@ -353,10 +353,9 @@ export default function App() {
       storageKey="classwire:website-sidebar"
       keyboardShortcut="b"
       width="17rem"
-      collapsedWidth="5rem"
       className="h-svh min-h-0 overflow-hidden bg-background text-on-background"
     >
-      <Sidebar collapsible="icon" variant="inset" aria-label="ClassWire website" className="!sticky !top-0 !h-svh self-start">
+      <Sidebar collapsible="offcanvas" variant="inset" aria-label="ClassWire website" className="!sticky !top-0 !h-svh self-start">
         <SidebarHeader className="px-4 py-5">
           <a href="#home" className="flex min-w-0 items-center gap-3 text-title-large font-bold tracking-tight text-on-surface no-underline">
             <img src={appIcon} alt="" className="size-10 shrink-0 rounded-shape-large object-cover" />
